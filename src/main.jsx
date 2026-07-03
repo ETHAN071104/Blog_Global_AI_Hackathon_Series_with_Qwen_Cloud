@@ -448,7 +448,6 @@ DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1`}</cod
           The FastAPI backend is deployed on Alibaba Cloud ECS and exposes the API layer used by the frontend.
         </SectionHeader>
         <div className="two-column">
-          <ScreenshotCard image={images.alibabaProof} />
           <div className="proof-stack">
             <ProofCard title="Backend Platform" value="Alibaba Cloud ECS" text="Cloud server deployment for the backend." />
             <ProofCard title="Server Runtime" value="FastAPI" text="Python API layer for sessions and agent runs." />
@@ -460,6 +459,7 @@ DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1`}</cod
               ))}
             </div>
           </div>
+          <ScreenshotCard image={images.alibabaProof} />
         </div>
       </section>
 
@@ -503,15 +503,10 @@ DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1`}</cod
           </p>
         </div>
         <div className="profile-grid">
-          {teamProfiles.map((profile, index) => (
+          {teamProfiles.map((profile) => (
             <article className="profile-card" key={profile.name}>
-              <div className="profile-avatar" aria-hidden="true">
-                {index + 1}
-              </div>
-              <div className="profile-name">
-                <h3>{profile.name}</h3>
-              </div>
               <div>
+                <h3>{profile.name}</h3>
                 <dl className="profile-links">
                   {profile.links.map(([label, value]) => (
                     <div key={label}>
