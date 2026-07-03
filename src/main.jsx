@@ -274,6 +274,34 @@ const chips = [
   "Final Recommendation",
 ];
 
+const qwenEnvLines = [
+  "DASHSCOPE_API_KEY=your_qwen_cloud_api_key",
+  "QWEN_MODEL=qwen-plus",
+  "DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+];
+
+function WaveCode({ lines }) {
+  let charIndex = 0;
+
+  return (
+    <code>
+      {lines.map((line, lineIndex) => (
+        <React.Fragment key={line}>
+          {line.split("").map((char) => {
+            const delay = `${(charIndex++ % 48) * 0.045}s`;
+            return (
+              <span className="code-char" style={{ "--delay": delay }} key={`${line}-${charIndex}`}>
+                {char === " " ? "\u00A0" : char}
+              </span>
+            );
+          })}
+          {lineIndex < lines.length - 1 ? <br /> : null}
+        </React.Fragment>
+      ))}
+    </code>
+  );
+}
+
 const teamProfiles = [
   {
     name: "Ethan Lim",
@@ -436,9 +464,7 @@ function App() {
               <span key={item}>{item}</span>
             ))}
           </div>
-          <pre className="code-block"><code>{`DASHSCOPE_API_KEY=your_qwen_cloud_api_key
-QWEN_MODEL=qwen-plus
-DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1`}</code></pre>
+          <pre className="code-block"><WaveCode lines={qwenEnvLines} /></pre>
         </div>
         <ScreenshotCard image={images.qwenConfig} />
       </section>
@@ -453,11 +479,6 @@ DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1`}</cod
             <ProofCard title="Server Runtime" value="FastAPI" text="Python API layer for sessions and agent runs." />
             <ProofCard title="Streaming" value="SSE over HTTPS" text="Live agent updates from the backend to the frontend." />
             <ProofCard title="Session Storage" value="SQLite + Cookie Session ID" text="Persistent session state with a lightweight client identifier." />
-            <div className="link-list">
-              {proofLinks.map((link) => (
-                <a href="#proof" key={link}>{link}</a>
-              ))}
-            </div>
           </div>
           <ScreenshotCard image={images.alibabaProof} />
         </div>
@@ -482,8 +503,10 @@ DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1`}</cod
           <SectionHeader title="The project was built by removing what did not need to exist.">
             The biggest lesson was that multi-agent systems are not improved by simply adding more agents. They improve when the model is placed inside a controlled workflow.
           </SectionHeader>
-          <blockquote>
-            “The project wasn’t built by adding more features. It was built by repeatedly asking: Do we actually need this?”
+          <blockquote className="quote-reveal">
+            <span>
+              “The project wasn’t built by adding more features. It was built by repeatedly asking: Do we actually need this?”
+            </span>
           </blockquote>
           <div className="hero-actions">
             <a id="github" className="button primary" href="#github">View GitHub</a>
