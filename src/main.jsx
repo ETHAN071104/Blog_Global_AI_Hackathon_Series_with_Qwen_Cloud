@@ -445,11 +445,11 @@ function App() {
             <DecisionCard key={title} title={title}>{text}</DecisionCard>
           ))}
           <MetricCard
-            change="-40%"
+            change="-90%"
             label="Token Consumption"
             before="800,000+ tokens"
             after="80,000-200,000 tokens"
-            caption="Reduced by shared research and dynamic routing, depending on idea complexity."
+            caption="Up to 90% token reduction from shared research and dynamic routing; the measured range is about 75-90% depending on idea complexity."
           />
         </div>
       </section>
