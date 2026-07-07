@@ -363,8 +363,8 @@ function App() {
             ))}
           </div>
           <div className="hero-actions">
-            <a className="button primary" href="#github">View GitHub</a>
-            <a className="button secondary" href="#demo">Watch Demo</a>
+            <a className="button primary" href="https://github.com/ETHAN071104/Global_AI_Hackathon_Series_with_Qwen_Cloud" target="_blank" rel="noreferrer">View GitHub</a>
+            <a className="button secondary" href="https://youtu.be/T0uCJFSE5k8" target="_blank" rel="noreferrer">Watch Demo</a>
           </div>
         </div>
         <ScreenshotCard image={images.landing} className="hero-shot" />
@@ -509,8 +509,8 @@ function App() {
             </span>
           </blockquote>
           <div className="hero-actions">
-            <a id="github" className="button primary" href="#github">View GitHub</a>
-            <a id="demo" className="button secondary" href="#demo">Watch Demo</a>
+            <a id="github" className="button primary" href="https://github.com/ETHAN071104/Global_AI_Hackathon_Series_with_Qwen_Cloud" target="_blank" rel="noreferrer">View GitHub</a>
+            <a id="demo" className="button secondary" href="https://youtu.be/T0uCJFSE5k8" target="_blank" rel="noreferrer">Watch Demo</a>
             <a className="button secondary" href="#top">Return to Top</a>
           </div>
         </div>
